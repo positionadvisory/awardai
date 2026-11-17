@@ -4,6 +4,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { TRACKED_SHOW_COUNT } from '@/lib/show-counts'
 import { createClient } from '@supabase/supabase-js'
 import { SiteNav, SiteFooter, Eyebrow } from '@/components/site/SiteChrome'
 import { renderMarkdown, stripDuplicateTitle } from '@/lib/article-markdown'
@@ -37,6 +38,10 @@ type Article = {
   slug: string
   title: string
   subtitle: string | null
+  // AEO Tier 1 (17 Nov 2026): a plain search description, separate from the
+  // on-page dek (subtitle) so the editorial dek keeps its voice. Nullable and
+  // optional: the page selects '*', so this ships safely before the column exists.
+  meta_description?: string | null
   content: string
   cover_image_url: string | null
   reading_time_minutes: number
@@ -83,7 +88,7 @@ export async function generateMetadata(
   const article = await getArticle(params.slug)
   if (!article) return { title: 'Article not found', robots: { index: false, follow: true } }
 
-  const description = article.subtitle ||
+  const description = article.meta_description || article.subtitle ||
     article.content.replace(/[#*\n]+/g, ' ').slice(0, 155).trim() + '…'
 
   return {
@@ -148,7 +153,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
-    description: article.subtitle || '',
+    description: article.meta_description || article.subtitle || '',
     author: {
       '@type': 'Person',
       '@id': 'https://www.gotshortlisted.com/about#ben-condit',
@@ -313,7 +318,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <p className="sl-cta-lead">
               Your final edit, brought forward as fast as possible.
             </p>
-            <p className="sl-cta-sub">30+ shows. Unlimited entries. The judgment stays yours.</p>
+            <p className="sl-cta-sub">{TRACKED_SHOW_COUNT} shows tracked. Unlimited entries. The judgment stays yours.</p>
             <Link href="/signup" className="sl-cta-btn">
               Start free trial
               <i />

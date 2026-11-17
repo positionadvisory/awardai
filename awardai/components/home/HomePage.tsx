@@ -2,6 +2,7 @@
 import { useState, useEffect, Fragment } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { TRACKED_SHOW_COUNT } from '@/lib/show-counts'
 
 /* =========================================================================
    Hooks
@@ -129,7 +130,7 @@ const Hero = ({ onCTA, m }: { onCTA: () => void; m: boolean }) => (
             <GhostCTA tone="dark" m={m}>See what&apos;s built</GhostCTA>
           </div>
           <div className="sl-mono" style={{ marginTop: 16, fontSize: 12, color: 'var(--muted-dark)', letterSpacing: '0.04em' }}>
-            30+ shows. Unlimited entries. The judgment stays yours.
+            {TRACKED_SHOW_COUNT} shows tracked. Unlimited entries. The judgment stays yours.
           </div>
         </div>
       </div>
@@ -427,7 +428,7 @@ const Privacy = ({ m }: { m: boolean }) => (
    Built
    ========================================================================= */
 
-const WHATS_BUILT = ['Entry directions with category fit scores per show and category', 'AI co-writing across all entry fields, in your agency voice', 'Show-specific jury intelligence for 30+ international shows', 'Jury mode: scored like a judge, catches weaknesses before submission', 'Coach mode: untapped potential score and prioritized fix list', 'Press kit generation: LinkedIn, X, Instagram, press release, PDF', 'Score comparison and delta tracking across draft iterations', 'Agency profile uploaded once, applied to every output', 'Budget planner: model entry spend across your target calendar', 'Quick Evaluate: upload a finished entry, get a scored jury read in minutes','Video script generation, review, and category-specific guidance', 'Multi-season historical context in all direction generation', 'Deadline calendar with urgency alerts across all shows']
+const WHATS_BUILT = ['Entry directions with category fit scores per show and category', 'AI co-writing across all entry fields, in your agency voice', 'Show-specific jury intelligence for major international shows', 'Jury mode: scored like a judge, catches weaknesses before submission', 'Coach mode: untapped potential score and prioritized fix list', 'Press kit generation: LinkedIn, X, Instagram, press release, PDF', 'Score comparison and delta tracking across draft iterations', 'Agency profile uploaded once, applied to every output', 'Budget planner: model entry spend across your target calendar', 'Quick Evaluate: upload a finished entry, get a scored jury read in minutes','Video script generation, review, and category-specific guidance', 'Multi-season historical context in all direction generation', 'Deadline calendar with urgency alerts across all shows']
 
 const Built = ({ m }: { m: boolean }) => (
   <section id="built" style={{ background: 'var(--bone)', padding: m ? '72px 0' : '120px 0' }}>
@@ -460,7 +461,7 @@ const Built = ({ m }: { m: boolean }) => (
    Pricing
    ========================================================================= */
 
-const PLAN_FEATURES = ['Show-specific jury intelligence: judging philosophy, scoring emphasis, common entry mistakes', 'Entry directions with category fit scores', 'AI first drafts across every entry field', 'Jury mode + Coach mode evaluation', 'Video script generation and scoring', 'Press kit generation (LinkedIn, X, Instagram, PDF)', 'Agency profile applied to every output', 'Budget planner', '30+ shows covered, including the major PR and comms programs', 'Up to 5 active projects, unlimited entries within each', 'One user seat']
+const PLAN_FEATURES = ['Show-specific jury intelligence: judging philosophy, scoring emphasis, common entry mistakes', 'Entry directions with category fit scores', 'AI first drafts across every entry field', 'Jury mode + Coach mode evaluation', 'Video script generation and scoring', 'Press kit generation (LinkedIn, X, Instagram, PDF)', 'Agency profile applied to every output', 'Budget planner', `${TRACKED_SHOW_COUNT} shows tracked, including the major PR and comms programs`, 'Up to 5 active projects, unlimited entries within each', 'One user seat']
 
 const Pricing = ({ onCTA, m }: { onCTA: () => void; m: boolean }) => (
   <section id="pricing" style={{ background: 'var(--ink)', color: 'var(--bone)', padding: m ? '72px 0' : '120px 0' }}>

@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
+import { TRACKED_SHOW_COUNT } from '@/lib/show-counts'
 import { useRouter } from 'next/navigation'
 
 /* ── Shared atoms (mirrors public-landing-page.tsx) ──────────────────────── */
@@ -32,7 +33,7 @@ const features: { label: string; detail: string }[] = [
   { label: 'Press kit generation', detail: 'LinkedIn, X, and Instagram copy, plus a press hook, ready to announce the shortlist before it happens.' },
   { label: 'Agency profile',     detail: 'Upload your credentials once. Every entry pulls your positioning, voice, and sector strengths automatically.' },
   { label: 'Unlimited entries',  detail: 'No per-entry charges. Unlimited drafts, evaluations, and press kits within each of your 5 active projects.' },
-  { label: '30+ shows covered',  detail: 'Cannes Lions, D&AD, One Show, Clio, Effies, SABRE, PRCA, Spikes, SMARTIES, and more. Show data is baked in.' },
+  { label: `${TRACKED_SHOW_COUNT} shows tracked`,  detail: 'Cannes Lions, D&AD, One Show, Clio, Effies, SABRE, PRCA, Spikes, SMARTIES, and more. Show data is baked in.' },
 ]
 
 /* ── Page ────────────────────────────────────────────────────────────────── */
