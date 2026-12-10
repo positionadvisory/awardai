@@ -33,6 +33,7 @@ type SpecSection = {
   weight: number | null
   sort_order: number
   guidance: string
+  craft?: boolean
 }
 
 export async function GET() {
@@ -50,7 +51,7 @@ export async function GET() {
     }
 
     const categories = (data ?? []).map(row => {
-      const spec = (row.entry_form ?? {}) as { slug?: string; sections?: SpecSection[] }
+      const spec = (row.entry_form ?? {}) as { slug?: string; read_scope?: string; sections?: SpecSection[] }
       const all = Array.isArray(spec.sections) ? [...spec.sections] : []
       all.sort((a, b) => a.sort_order - b.sort_order)
       const scored = all.filter(s => s.weight !== null && s.weight !== undefined)
@@ -66,7 +67,10 @@ export async function GET() {
           label: s.label,
           word_limit: s.word_limit,
           guidance: s.guidance,
+          craft: s.craft === true,
         })),
+        // Best Creative (10 Dec 2026): the read sees the written case only.
+        written_only: spec.read_scope === 'written_only',
         background: background
           ? { key: background.key, label: background.label, word_limit: background.word_limit }
           : null,

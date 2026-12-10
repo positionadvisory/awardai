@@ -39,10 +39,11 @@ import {
   INDIE_READ_STATEMENTS, INDIE_PDF_STATEMENTS,
   QUEUE_DAILY_CAP, QUEUE_IP_THROTTLE, READ_FAILED,
   INDIE_SRC_ABSENT, INDIE_VALID_SRC,
+  WRITTEN_ONLY_LINE, CRAFT_SECTION_LABEL,
   confirmLine, boxesNote, countUnder, countOver, pdfSentBody, pdfNoTextInline, pdfNoSectionsInline,
 } from '@/lib/indie-copy'
 
-type Box = { key: string; label: string; word_limit: number | null; guidance: string }
+type Box = { key: string; label: string; word_limit: number | null; guidance: string; craft?: boolean }
 type Background = { key: string; label: string; word_limit: number | null } | null
 type Category = {
   slug: string
@@ -50,6 +51,7 @@ type Category = {
   boxes: Box[]
   background: Background
   launch_ready: boolean
+  written_only?: boolean
 }
 
 type Stage = 'form' | 'working' | 'pdf_sent' | 'notext'
@@ -492,6 +494,9 @@ export default function IndiePreReadPage() {
               )}
             </>
           )}
+          {selected?.written_only && (
+            <p className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm leading-relaxed text-gray-700">{WRITTEN_ONLY_LINE}</p>
+          )}
         </div>
 
         {/* The four boxes, the fifth optional one, then the keys and the gate */}
@@ -511,6 +516,7 @@ export default function IndiePreReadPage() {
                     <div key={b.key}>
                       <label htmlFor={'box-' + b.key} className="block text-sm font-medium text-gray-900">
                         {(i + 1) + '. ' + b.label}
+                        {b.craft && <span className="ml-2 text-xs font-normal text-gray-500">{CRAFT_SECTION_LABEL}</span>}
                       </label>
                       <p className="mt-0.5 text-xs text-gray-400">
                         {limit > 0 ? limit + ' words on the entry form · ' : ''}
