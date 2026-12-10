@@ -4,6 +4,8 @@
 // redeploy. Submit https://www.gotshortlisted.com/sitemap.xml in Search Console.
 import type { MetadataRoute } from 'next'
 import { createClient } from '@supabase/supabase-js'
+import { DEADLINES_2026 } from '@/lib/shows-data'
+import { PUBLIC_SHOWS } from '@/lib/public-shows'
 
 export const revalidate = 3600
 
@@ -29,13 +31,25 @@ async function getArticles(): Promise<{ slug: string; published_at: string; upda
   }
 }
 
+// /shows lastmod (AEO Tier 1, 17 Nov 2026): the newest check date among the
+// rows /shows actually publishes with dates (same filter as app/shows/page.tsx),
+// so a re-verified row tells crawlers the page changed.
+function showsLastModified(): string | undefined {
+  const dates = DEADLINES_2026
+    .filter(d => d.confidence === 'verified' && PUBLIC_SHOWS[d.show] && d.lastVerified)
+    .map(d => d.lastVerified)
+    .sort()
+  return dates[dates.length - 1]
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await getArticles()
   const newestArticle = articles[0]?.published_at
+  const showsChecked = showsLastModified()
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE}/`, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE}/shows`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE}/shows`, ...(showsChecked && { lastModified: showsChecked }), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE}/articles`, ...(newestArticle && { lastModified: newestArticle }), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE}/faq`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE}/about`, changeFrequency: 'monthly', priority: 0.6 },

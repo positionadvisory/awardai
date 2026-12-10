@@ -1,6 +1,6 @@
 // app/shows/page.tsx: public award show dates (SEO pass, 21 Oct 2026).
 //
-// One page, not one per show: 24 verified rows carry dates and little else we
+// One page, not one per show: the verified rows carry dates and little else we
 // can publish today (see lib/public-shows.ts for what is held back and why), and
 // one maintained calendar beats two dozen thin pages. Each show has an anchor
 // (/shows#clio-awards) so it can be linked and cited directly.

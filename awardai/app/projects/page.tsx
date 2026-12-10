@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/lib/useAuth'
 import { useEngagement } from '@/lib/useEngagement'
-import { DEADLINES_2026 } from '@/lib/shows-data'
+import { TRACKED_SHOW_COUNT } from '@/lib/show-counts'
 import WelcomeRouter, { type WelcomeRoute, type WelcomeVariant } from '@/components/WelcomeRouter'
 import ShowsDrawer from '@/components/shows/ShowsDrawer'
 
@@ -17,7 +17,9 @@ const WELCOME_ROUTER_LAUNCH = '2026-06-12T00:00:00Z'
 
 // Derived show count for wizard copy — never hardcode a number (v3 brief §8:
 // the v2 brief hardcoded "33 shows" and would have shipped stale).
-const SHOW_COUNT_LABEL = `${Math.max(10, Math.floor(DEADLINES_2026.length / 10) * 10)}+`
+// AEO Tier 1 (17 Nov 2026): the exact tracked count, the same number every public
+// surface shows (lib/show-counts.ts, guarded by scripts/show-count-fixture.mjs).
+const SHOW_COUNT_LABEL = String(TRACKED_SHOW_COUNT)
 
 // Planner nav-link visibility only (P1 planner demo polish, 19 Jul 2026): the
 // /planner route itself stays URL-reachable for anyone in the org (acceptable

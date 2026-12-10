@@ -3,6 +3,7 @@
 
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { TRACKED_SHOW_COUNT } from '@/lib/show-counts'
 import { SiteNav, SiteFooter, Eyebrow } from '@/components/site/SiteChrome'
 
 // 'About', not 'About — Shortlist': layout.tsx appends the '%s — Shortlist'
@@ -167,7 +168,7 @@ export default function AboutPage() {
             <p className="sl-ab-cta-lead">
               Shortlist is built for agencies and studios that know their work deserves to shortlist, and want the writing to match.
             </p>
-            <p className="sl-ab-cta-sub">30+ shows. Unlimited entries. The judgment stays yours.</p>
+            <p className="sl-ab-cta-sub">{TRACKED_SHOW_COUNT} shows tracked. Unlimited entries. The judgment stays yours.</p>
             <div className="sl-ab-btns">
               <Link href="/signup" className="primary">Start free trial<i /></Link>
               <Link href="/articles" className="ghost">Read the articles</Link>
