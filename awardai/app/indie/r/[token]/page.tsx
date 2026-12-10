@@ -91,7 +91,10 @@ export default async function IndieReadPage(
   const bands: ReadBand[] = rawBands.map((b: Record<string, unknown>) => ({
     key: String(b.key ?? ''),
     label: String(b.label ?? ''),
-    band: String(b.band ?? ''),
+    band: b.craft === true ? null : String(b.band ?? ''),
+    // Best Creative (10 Dec 2026): a craft section carries no band. Dropping
+    // this flag here would render it with an empty band and a grey bar.
+    craft: b.craft === true,
     rationale: String(b.rationale ?? ''),
   }))
   if (bands.length === 0) return <OneLine text={READ_FAILED} />

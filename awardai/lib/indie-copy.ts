@@ -129,6 +129,14 @@ export const SHAPE_NOT_GRADE_BODY = 'Four sections, four bands, and the pattern 
 export const READ_IS_OF_THE_DOCUMENT = 'This reads your written case the way a judge reads it. It cannot see your film, your design or your photography.'
 
 export const READ_SUB = 'A read on your entry, before the deadline.'
+
+// Best Creative categories (10 Dec 2026). Shown above the read and on the
+// picker when the category's entry_form carries read_scope 'written_only'.
+// Keyed on that data field, never on the category name.
+export const WRITTEN_ONLY_LINE = 'In Best Creative categories this reads the written entry only. The jury judges the creative work itself, which this read cannot see.'
+// The label a craft section carries in place of a band. A craft section is
+// flagged craft: true in entry_form and gets no band from indie-read v7.
+export const CRAFT_SECTION_LABEL = 'Judged on the work itself'
 export const NO_SCORE_LINE = 'No overall score is quoted here, deliberately. A single number on a draft entry is a headline, and this is a diagnostic.'
 export const FOOTER_CHIP_A = 'Shortlist analysis · no overall score quoted'
 export const ADJUSTMENTS_NOTE = 'Your entry can be edited until the deadline. These are ordered by how much they move the read, not by how easy they are.'

@@ -26,7 +26,7 @@ import GeneratingBar from '@/components/GeneratingBar'
 import {
   SHAPE_NOT_GRADE_H, SHAPE_NOT_GRADE_BODY, READ_IS_OF_THE_DOCUMENT, READ_SUB,
   BAND_LEGEND, NO_SCORE_LINE, FOOTER_CHIP_A, ADJUSTMENTS_NOTE,
-  adjustmentsHeading, tokenReused,
+  adjustmentsHeading, tokenReused, WRITTEN_ONLY_LINE, CRAFT_SECTION_LABEL,
   STAGE2_CONTROL, STAGE2_CONTROL_NOTE, STAGE2_BUTTON, STAGE2_PROGRESS_H,
   STAGE2_ESTIMATE_MS, STAGE2_RESULT_H, STAGE2_FEE_NOTE, STAGE2_EMPTY,
   INDIE_DIRECTIONS_STATEMENTS,
@@ -36,7 +36,7 @@ import {
   PROGRESS_ACCENT, PROGRESS_INTERVAL_MS,
 } from '@/lib/indie-copy'
 
-export type ReadBand = { key: string; label: string; band: string; rationale: string }
+export type ReadBand = { key: string; label: string; band: string | null; craft?: boolean; rationale: string }
 
 export type IndieReadData = {
   category_display: string
@@ -138,6 +138,9 @@ export default function IndieRead({ token, data, again }: { token: string; data:
   }
 
   const showReturnLine = again || data.is_return_visit
+  // Best Creative (10 Dec 2026): keyed on the craft flag the server sets from
+  // entry_form, never on the category name.
+  const writtenOnly = data.bands.some(b => b.craft === true)
   const dateStr = fmtDate(data.created_at)
 
   return (
@@ -154,6 +157,12 @@ export default function IndieRead({ token, data, again }: { token: string; data:
         </p>
       </div>
 
+      {writtenOnly && (
+        <div className="mb-4 rounded-lg border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+          {WRITTEN_ONLY_LINE}
+        </div>
+      )}
+
       {showReturnLine && (
         <div className="mb-4 rounded-lg border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
           {tokenReused(dateStr)}
@@ -168,7 +177,20 @@ export default function IndieRead({ token, data, again }: { token: string; data:
 
         <div className="mt-6 grid grid-cols-1 gap-6">
           {data.bands.map((b, i) => {
-            const shape = BAND_SHAPE[b.band] ?? BAND_FALLBACK
+            if (b.craft === true) {
+              // No band and no bar: the jury judges this section on the work,
+              // which the read cannot see. The note never judges the work.
+              return (
+                <div key={b.key}>
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <p className="text-sm font-medium text-gray-900">{(i + 1) + '. ' + b.label}</p>
+                    <p className="text-sm font-semibold text-gray-500 sm:text-right">{CRAFT_SECTION_LABEL}</p>
+                  </div>
+                  {b.rationale && <p className="mt-2 text-sm leading-relaxed text-gray-600">{b.rationale}</p>}
+                </div>
+              )
+            }
+            const shape = BAND_SHAPE[b.band ?? ''] ?? BAND_FALLBACK
             return (
               <div key={b.key}>
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
